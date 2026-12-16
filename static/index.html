@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Guard</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-mode="focus" data-state="idle">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Focus Guard</div>
+    <nav class="top-actions">
+      <button class="chip" data-open="report">Report</button>
+      <button class="chip" data-open="shame">Shame</button>
+      <button class="chip" data-open="settings">Settings</button>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <main class="column">
+    <div class="banner" id="error" role="alert" hidden></div>
+
+    <section class="timer-card">
+      <div class="tabs" role="tablist" aria-label="Timer mode">
+        <button role="tab" data-mode="focus">Focus</button>
+        <button role="tab" data-mode="short">Short Break</button>
+        <button role="tab" data-mode="long">Long Break</button>
+      </div>
+      <div class="time" id="time" aria-live="off">25:00</div>
+      <div class="buttons">
+        <button class="start" id="start">START</button>
+        <button class="skip" id="skip" title="Skip to the next phase" aria-label="Skip to the next phase" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7V5zm11 0h3v14h-3z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="round">
+      <div class="round-num" id="round">#1</div>
+      <div id="message">Time to focus!</div>
+    </div>
+
+    <section class="camera-card">
+      <div class="camera">
+        <img id="cam" alt="Live camera view" hidden>
+        <div class="cam-off" id="cam-off">Camera turns on when the timer starts.</div>
+        <div class="pill" id="pill" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="pill-text">Ready</span></div>
+      </div>
+    </section>
+    <p class="hint-line" id="loading">Loading phone detection…</p>
+  </main>
+
+  <!-- Settings -->
+  <dialog id="dlg-settings">
+    <form method="dialog" id="settings-form">
+      <header class="dlg-head"><h2>Settings</h2><button class="x" value="cancel" aria-label="Close">×</button></header>
+      <h3>Timer (minutes)</h3>
+      <div class="nums">
+        <label>Focus<input type="number" name="focus_min" min="1" max="180"></label>
+        <label>Short Break<input type="number" name="short_min" min="1" max="180"></label>
+        <label>Long Break<input type="number" name="long_min" min="1" max="180"></label>
+      </div>
+      <div class="row"><span>Long break interval</span><input type="number" name="long_interval" min="1" max="12" class="small-num"></div>
+      <label class="row"><span>Auto start breaks</span><input type="checkbox" name="auto_breaks" class="toggle"></label>
+      <label class="row"><span>Auto start focus</span><input type="checkbox" name="auto_focus" class="toggle"></label>
+      <h3>Alarm</h3>
+      <div class="row"><span>Volume</span><span class="vol"><input type="range" name="alarm_volume" min="0.1" max="1" step="0.05"><output id="vol-out"></output></span></div>
+      <label class="row"><span>Hall of shame photos<small>Save a photo when the siren goes off</small></span><input type="checkbox" name="shame_mode" class="toggle"></label>
+      <footer class="dlg-foot"><button class="ok" value="save">OK</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Report -->
+  <dialog id="dlg-report">
+    <header class="dlg-head"><h2>Last 7 days</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="stats">
+      <div><b id="r-focus">–</b><span>focused</span></div>
+      <div><b id="r-days">–</b><span>days studied</span></div>
+      <div><b id="r-streak">–</b><span>day streak</span></div>
+      <div><b id="r-caught">–</b><span>times caught</span></div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </dialog>
+
+  <!-- Hall of shame -->
+  <dialog id="dlg-shame">
+    <header class="dlg-head"><h2>Hall of Shame</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="gallery" id="gallery"></div>
+    <p class="empty" id="gallery-empty" hidden>No shameful moments yet. Keep it that way.</p>
+  </dialog>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

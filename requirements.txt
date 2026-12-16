@@ -1,0 +1,9 @@
+ultralytics
+opencv-python
+numpy
+pygame
+pygetwindow
+pycaw
+fastapi
+uvicorn[standard]
+pywebview

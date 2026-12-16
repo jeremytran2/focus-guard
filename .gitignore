@@ -1,0 +1,17 @@
+# Personal data - never commit
+hall_of_shame/
+focus.db
+distractions.csv
+settings.json
+
+# Models (downloaded automatically on first run)
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local tooling
+.claude/
